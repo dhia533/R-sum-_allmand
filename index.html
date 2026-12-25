@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch-Kompakt: Gesamte Zusammenfassung</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+            card: '0 4px 16px -4px rgba(15, 23, 42, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Gender Color Coding Badges & Inline Terms */
+    .g-der {
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .dark .g-der {
+      color: #93c5fd;
+      background-color: rgba(30, 58, 138, 0.35);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .g-die {
+      color: #be185d;
+      background-color: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .dark .g-die {
+      color: #f9a8d4;
+      background-color: rgba(131, 24, 67, 0.35);
+      border-color: rgba(236, 72, 153, 0.4);
+    }
+
+    .g-das {
+      color: #047857;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .dark .g-das {
+      color: #6ee7b7;
+      background-color: rgba(6, 78, 59, 0.35);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .g-pl {
+      color: #b45309;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .dark .g-pl {
+      color: #fcd34d;
+      background-color: rgba(120, 53, 15, 0.35);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* Search Highlight */
+    mark.hl {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0.05rem 0.2rem;
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+
+    /* Audio Bar & Explanation Box Styles */
+    .dk-audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(to right, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+    }
+    .dark .dk-audio-bar {
+      background: linear-gradient(to right, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.7));
+      border-color: rgba(51, 65, 85, 0.8);
+    }
+    .dk-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .dk-btn-speech {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .dark .dk-btn-speech {
+      background-color: rgba(30, 58, 138, 0.4);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+    .dk-btn-speech:hover {
+      background-color: #dbeafe;
+    }
+    .dk-btn-speech.active {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      animation: pulse 1.5s infinite;
+    }
+
+    .dk-btn-explain {
+      background-color: #fdf4ff;
+      color: #86198f;
+      border-color: #f5d0fe;
+    }
+    .dark .dk-btn-explain {
+      background-color: rgba(112, 26, 117, 0.4);
+      color: #f5d0fe;
+      border-color: rgba(217, 70, 239, 0.4);
+    }
+    .dk-btn-explain:hover {
+      background-color: #fae8ff;
+    }
+    .dk-btn-explain.active {
+      background-color: #a21caf !important;
+      color: #ffffff !important;
+    }
+
+    .dk-btn-stop {
+      background-color: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .dark .dk-btn-stop {
+      background-color: rgba(159, 18, 57, 0.4);
+      color: #fecdd3;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .dk-btn-stop:hover {
+      background-color: #ffe4e6;
+    }
+
+    .dk-explain-box {
+      direction: rtl;
+      text-align: right;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      background-color: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 1rem;
+      color: #713f12;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      display: none;
+    }
+    .dark .dk-explain-box {
+      background-color: rgba(66, 32, 6, 0.4);
+      border-color: rgba(202, 138, 4, 0.4);
+      color: #fef08a;
+    }
+    .dk-explain-box.show {
+      display: block;
+    }
+
+    /* Hide scrollbar for horizontal mobile nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-amber-200 selection:text-slate-900 transition-colors duration-200">
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 flex items-center justify-center font-extrabold text-base tracking-tight shadow-sm group-hover:scale-105 transition-transform">
+            DE
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Deutsch-Kompakt</span>
+              <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                A1 – A2
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Gesamte Grammatik- &amp; Wortschatzübersicht</p>
+          </div>
+        </a>
+
+        <!-- Desktop Top Links -->
+        <nav aria-label="Hauptnavigation" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+          <a href="#sec-1" data-nav="sec-1" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">1. Vorstellung</a>
+          <a href="#sec-2" data-nav="sec-2" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">2. Feste</a>
+          <a href="#sec-3" data-nav="sec-3" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">3. Einladung</a>
+          <a href="#sec-4" data-nav="sec-4" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">4. Datum</a>
+          <a href="#sec-5" data-nav="sec-5" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">5. Imperativ</a>
+          <a href="#sec-6" data-nav="sec-6" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">6. Perfekt</a>
+          <a href="#sec-7" data-nav="sec-7" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">7. Kasus</a>
+          <a href="#sec-8" data-nav="sec-8" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">8. Pronomen</a>
+          <a href="#sec-9" data-nav="sec-9" class="nav-link px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">9. deshalb</a>
+          <a href="#sec-quiz" data-nav="sec-quiz" class="nav-link px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-bold hover:bg-emerald-100 transition">Selbsttest</a>
+        </nav>
+
+        <!-- Search & Theme Controls -->
+        <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <div class="relative flex-1 sm:w-56 md:w-64">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Suchen (z. B. Perfekt, Dativ, der)..."
+              aria-label="Inhalte durchsuchen"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25 pl-3 pr-14 py-1.5 text-xs sm:text-sm outline-none transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition"
+            >
+              Reset
+            </button>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            title="Hell-/Dunkelmodus wechseln"
+            aria-label="Designmodus wechseln"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+          >
+            <svg id="sunIcon" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Horizontal Quick-Links Bar -->
+      <div class="flex xl:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+        <a href="#sec-1" data-nav="sec-1" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1. Vorstellung</a>
+        <a href="#sec-2" data-nav="sec-2" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2. Feste</a>
+        <a href="#sec-3" data-nav="sec-3" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">3. Einladung</a>
+        <a href="#sec-4" data-nav="sec-4" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">4. Datum &amp; Zahlen</a>
+        <a href="#sec-5" data-nav="sec-5" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">5. Präsens &amp; Imperativ</a>
+        <a href="#sec-6" data-nav="sec-6" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">6. Präteritum &amp; Perfekt</a>
+        <a href="#sec-7" data-nav="sec-7" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">7. Kasus</a>
+        <a href="#sec-8" data-nav="sec-8" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">8. Pronomen</a>
+        <a href="#sec-9" data-nav="sec-9" class="nav-link shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">9. deshalb</a>
+        <a href="#sec-quiz" data-nav="sec-quiz" class="nav-link shrink-0 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold">Selbsttest</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+            <span>Strukturiertes Lernportal</span>
+            <span>•</span>
+            <span>Alle 9 Themenbereiche + Selbsttest</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Deutsch-Kompakt: <span class="text-amber-400">Gesamte Zusammenfassung</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Alle Regeln, Konjugationstabellen, Wortschatzlisten, Beispielsätze und Übungen übersichtlich auf einer Seite – mit Farbcodierung der Artikel und direkter Navigation.
+          </p>
+
+          <!-- Gender Legend -->
+          <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-400 font-semibold mr-1">Artikel-Legende:</span>
+            <span class="px-2.5 py-1 rounded-md bg-blue-500/20 border border-blue-400/40 text-blue-200 font-semibold">der (Maskulin)</span>
+            <span class="px-2.5 py-1 rounded-md bg-pink-500/20 border border-pink-400/40 text-pink-200 font-semibold">die (Feminin)</span>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">das (Neutrum)</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">die (Plural)</span>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <a href="#sec-1" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-sm">
+              Direkt starten →
+            </a>
+            <a href="#sec-6" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition">
+              Perfekt &amp; Präteritum
+            </a>
+            <a href="#sec-7" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition">
+              Akkusativ &amp; Dativ
+            </a>
+            <a href="#sec-quiz" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-semibold text-sm border border-emerald-400/30 transition">
+              Zum Selbsttest
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Chapter Directory Card -->
+        <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3">Schnellzugriff auf alle Kapitel</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <a href="#sec-1" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>1. Vorstellung &amp; W-Fragen</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-2" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>2. Feste &amp; Glückwünsche</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-3" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>3. Geburtstag &amp; Einladung</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-4" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>4. Datum &amp; Ordinalzahlen</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-5" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>5. Präsens &amp; Imperativ</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-6" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>6. Präteritum &amp; Perfekt</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-7" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>7. Kasus (Nom/Akk/Dat)</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-8" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between">
+              <span>8. Pronomen &amp; Fragen</span>
+              <span class="text-amber-400">→</span>
+            </a>
+            <a href="#sec-9" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition flex items-center justify-between sm:col-span-2">
+              <span>9. Konnektoren &amp; Satzbau (deshalb)</span>
+              <span class="text-amber-400">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty Search State -->
+  <div id="emptySearchBox" class="hidden max-w-3xl mx-auto my-12 px-4">
+    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-6 text-center space-y-2.5">
+      <p class="font-bold text-amber-900 dark:text-amber-200 text-base">Keine Treffer gefunden</p>
+      <p class="text-sm text-amber-700 dark:text-amber-300">
+        Versuche einen anderen Suchbegriff, z. B. <span class="font-mono font-bold">deshalb</span>, <span class="font-mono font-bold">Partizip II</span>, <span class="font-mono font-bold">Imperativ</span> oder <span class="font-mono font-bold">Dativ</span>.
+      </p>
+      <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+        Alle Kapitel anzeigen
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sticky Sidebar TOC -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-card">
+          <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Inhaltsverzeichnis</span>
+            <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">9 Module</span>
+          </div>
+          <ul class="space-y-1 text-xs font-semibold">
+            <li><a href="#sec-1" data-nav="sec-1" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">1. Vorstellung &amp; W-Fragen</a></li>
+            <li><a href="#sec-2" data-nav="sec-2" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">2. Feste &amp; Glückwünsche</a></li>
+            <li><a href="#sec-3" data-nav="sec-3" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">3. Geburtstag &amp; Einladungen</a></li>
+            <li><a href="#sec-4" data-nav="sec-4" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">4. Datum, Zeit &amp; Ordinalzahlen</a></li>
+            <li><a href="#sec-5" data-nav="sec-5" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">5. Präsens &amp; Imperativ</a></li>
+            <li><a href="#sec-6" data-nav="sec-6" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">6. Präteritum &amp; Perfekt</a></li>
+            <li><a href="#sec-7" data-nav="sec-7" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">7. Kasus: Nom., Akk. &amp; Dativ</a></li>
+            <li><a href="#sec-8" data-nav="sec-8" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">8. Personalpronomen &amp; Fragen</a></li>
+            <li><a href="#sec-9" data-nav="sec-9" class="nav-link block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">9. Konnektoren (deshalb)</a></li>
+            <li class="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="#sec-quiz" data-nav="sec-quiz" class="nav-link block px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 transition font-bold">
+                ★ Interaktiver Selbsttest
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Sections Column -->
+      <div class="lg:col-span-9 space-y-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. VORSTELLUNG & W-FRAGEN -->
+        <!-- ========================================================= -->
+        <section id="sec-1" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 1</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Vorstellung &amp; W-Fragen (Satzbau)</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Personal Introduction Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">
+                <tr>
+                  <th class="p-3.5">Kategorie</th>
+                  <th class="p-3.5">Frage (formell / informell)</th>
+                  <th class="p-3.5">Beispielantwort</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-bold">Name</td>
+                  <td class="p-3.5">Wie heißen Sie? / Wie ist Ihr Name?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich heiße Dhia. / Mein Name ist Eva Klose.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Alter</td>
+                  <td class="p-3.5">Wie alt sind Sie? / Wie alt bist du?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich bin 18 Jahre alt.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Wohnort</td>
+                  <td class="p-3.5">Wo wohnen Sie? / Wo wohnst du?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich wohne in Tunis / in Dresden.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Herkunft</td>
+                  <td class="p-3.5">Woher kommen Sie? / Woher kommst du?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich komme aus Tunesien / aus Deutschland.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Sprachen</td>
+                  <td class="p-3.5">Welche / Wie viele Sprachen sprechen Sie?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich spreche Arabisch, Französisch, Englisch und ein wenig Deutsch.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Beruf</td>
+                  <td class="p-3.5">Was sind Sie von Beruf? / Was machen Sie beruflich?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">Ich bin Schüler / Student / Taxifahrer von Beruf.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">Hobbys / Freizeit</td>
+                  <td class="p-3.5">Was sind Ihre Hobbys? / Was machen Sie in Ihrer Freizeit?</td>
+                  <td class="p-3.5 font-medium text-slate-700 dark:text-slate-300">In meiner Freizeit spiele ich Fußball und höre Musik.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- W-Fragen Word Order Rules -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm text-slate-900 dark:text-white">Regel A: Standard W-Fragen</span>
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900">W-Wort + Verb + Subjekt</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <strong>wer?</strong> (Person), <strong>wie?</strong>, <strong>woher?</strong>, <strong>wo?</strong>, <strong>was?</strong>, <strong>wann?</strong>, <strong>wie lange?</strong>, <strong>wohin?</strong>, <strong>wie viel?</strong>
+              </p>
+              <p class="text-xs font-mono text-slate-600 dark:text-slate-400">
+                → Wann beginnt der Unterricht? / Wie lange dauert die Pause?
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm text-slate-900 dark:text-white">Regel B: Mit Nomen</span>
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-900">Welche / Wie viele + Nomen + V + S</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                Nach <strong>welche</strong> und <strong>wie viele</strong> steht zuerst das Nomen, danach folgt das konjugierte Verb auf Position 2.
+              </p>
+              <p class="text-xs font-mono text-slate-600 dark:text-slate-400">
+                → Welche Sprachen sprichst du? / Wie viele Tage ist er geblieben?
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. FESTE & GLÜCKWÜNSCHE -->
+        <!-- ========================================================= -->
+        <section id="sec-2" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 2</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Feste, fröhliche Ereignisse &amp; Glückwünsche</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap gap-3 text-xs sm:text-sm">
+            <span><span class="g-das">das Fest</span> = <span class="g-die">die Feier</span> (feiern)</span>
+            <span>•</span>
+            <span><span class="g-das">das Ereignis</span></span>
+            <span>•</span>
+            <span class="font-semibold text-slate-700 dark:text-slate-300">Adjektive: <strong>fröhlich = froh = glücklich = zufrieden</strong></span>
+          </div>
+
+          <!-- Categorized Holidays Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">
+                <tr>
+                  <th class="p-3.5">Kategorie</th>
+                  <th class="p-3.5">Feste &amp; Ereignisse (mit Artikel)</th>
+                  <th class="p-3.5">Besonderheiten &amp; Datum</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-extrabold text-amber-700 dark:text-amber-400">Persönlich</td>
+                  <td class="p-3.5 space-x-1 space-y-1">
+                    <span class="g-der">der Erfolg</span>
+                    <span class="g-die">die Verlobung</span>
+                    <span class="g-die">die Hochzeit</span>
+                    <span class="g-die">die Geburt</span>
+                    <span class="g-der">der Geburtstag</span>
+                  </td>
+                  <td class="p-3.5 text-xs text-slate-600 dark:text-slate-400">
+                    Geburt der Propheten / Geburt von Jesus Christus
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold text-emerald-700 dark:text-emerald-400">Religiös</td>
+                  <td class="p-3.5 space-x-1 space-y-1">
+                    <span class="g-das">das Opferfest</span>
+                    <span class="g-das">das Zuckerfest</span>
+                    <span class="g-der">der Fastenmonat</span>
+                    <span class="g-der">der Mouled</span>
+                    <span class="g-das">das Ostern</span>
+                    <span class="g-pl">die Weihnachten</span>
+                  </td>
+                  <td class="p-3.5 text-xs text-slate-600 dark:text-slate-400">
+                    Weihnachten: 24./25. Dezember (<span class="g-der">der Weihnachtsmann</span>, <span class="g-der">der Weihnachtsbaum</span>)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold text-blue-700 dark:text-blue-400">Unpersönlich / Öffentlich</td>
+                  <td class="p-3.5 space-x-1 space-y-1">
+                    <span class="g-das">das Silvester</span>
+                    <span class="g-das">das Neujahr</span>
+                    <span class="g-der">der Muttertag</span>
+                    <span class="g-der">der Vatertag</span>
+                    <span class="g-der">der Valentinstag</span>
+                    <span class="font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Halloween</span>
+                    <span class="font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Karneval</span>
+                    <span class="g-das">das Oktoberfest</span>
+                  </td>
+                  <td class="p-3.5 text-xs text-slate-600 dark:text-slate-400">
+                    Silvester (31. Dezember, Mitternacht 00:00 Uhr): <span class="g-das">das Feuerwerk</span>, Champagner / Sektflaschen, auf Straßen feiern
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Glückwünsche Cards -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold">Passende Glückwünsche (<span class="g-pl">die Glückwünsche</span>)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-amber-700 dark:text-amber-400 block">Zum Geburtstag</span>
+                <p class="font-bold mt-1">Alles Gute zum Geburtstag! / Herzlichen Glückwunsch zum Geburtstag!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">Zu Weihnachten &amp; Opferfest</span>
+                <p class="font-bold mt-1">Frohe Weihnachten! / Gesegnetes Opferfest!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-blue-700 dark:text-blue-400 block">Zu Silvester &amp; Neujahr</span>
+                <p class="font-bold mt-1">Guten Rutsch! / Prosit Neujahr! / Ein frohes neues Jahr!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-pink-700 dark:text-pink-400 block">Zur Hochzeit / Verlobung</span>
+                <p class="font-bold mt-1">Viel Glück für die gemeinsame Zukunft!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-purple-700 dark:text-purple-400 block">Nach einer Geburt</span>
+                <p class="font-bold mt-1">Herzlichen Glückwunsch zum Baby! Das Baby ist sehr schön!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 block">Allgemeine Wünsche</span>
+                <p class="font-bold mt-1 text-xs sm:text-sm">Ich wünsche dir/Ihnen alles Gute, vor allem Erfolg im Beruf, Gesundheit und Zufriedenheit.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. GEBURTSTAG & EINLADUNGEN -->
+        <!-- ========================================================= -->
+        <section id="sec-3" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 3</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Geburtstag, Partyvorbereitung, Einladungen &amp; Geschenke</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Preparation Verbs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • Freunde und Verwandte <strong>einladen</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • eine Party <strong>geben / vorbereiten</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • <span class="g-die">die Torte</span> / <span class="g-der">der Kuchen</span> <strong>backen / bestellen</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • Getränke, Süßigkeiten &amp; Kerzen <strong>kaufen</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • das Zimmer mit Girlanden <strong>dekorieren</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • Kerzen <strong>anzünden</strong> &amp; <strong>auspusten</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • Geschenke <strong>einpacken / auspacken / bekommen</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • Gäste <strong>servieren</strong>, Musik hören &amp; <strong>tanzen</strong>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-semibold">
+              • <strong>anrufen = telefonieren</strong>
+            </div>
+          </div>
+
+          <!-- Einladung annehmen vs. ablehnen + Sample Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 space-y-2 text-sm">
+              <h3 class="font-extrabold text-emerald-900 dark:text-emerald-300">Einladung annehmen (= akzeptieren)</h3>
+              <ul class="space-y-1 text-slate-800 dark:text-slate-200 text-xs sm:text-sm">
+                <li>✓ Danke für die Einladung!</li>
+                <li>✓ Die Zeit passt mir gut.</li>
+                <li>✓ Ich habe keine Aufgaben.</li>
+                <li>✓ Natürlich komme ich.</li>
+                <li>✓ Ich habe Lust zu kommen und zu tanzen.</li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30 p-4 space-y-2 text-sm">
+              <h3 class="font-extrabold text-rose-900 dark:text-rose-300">Einladung ablehnen (= nicht akzeptieren)</h3>
+              <ul class="space-y-1 text-slate-800 dark:text-slate-200 text-xs sm:text-sm">
+                <li>✗ Tut mir leid, ich kann leider nicht kommen.</li>
+                <li>✗ Die Zeit passt mir nicht.</li>
+                <li>✗ Ich habe zu viele Aufgaben / einen Termin.</li>
+                <li>✗ Ich bin krank.</li>
+                <li>→ Aber ich schicke dir ein Geschenk per Post.</li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/30 p-4 space-y-1.5 text-xs sm:text-sm">
+              <h3 class="font-extrabold text-amber-950 dark:text-amber-300">Muster: <span class="g-die">die Einladungskarte</span></h3>
+              <p class="font-semibold">Lieber Sebastian,</p>
+              <p>am Samstag habe ich Geburtstag! Das möchte ich gern feiern. Ich mache eine Party! Dazu lade ich dich herzlich ein.</p>
+              <p>Die Party ist am 16. August um 19:00 Uhr. Kannst du kommen? Ruf mich bitte an!</p>
+              <p class="font-semibold pt-1">Viele Grüße, deine Sofia</p>
+            </div>
+          </div>
+
+          <!-- Gifts & Matching Activities -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <h3 class="text-base font-bold">Geschenke (<span class="g-pl">die Geschenke</span>) &amp; passende Aktivitäten</h3>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+              <span class="g-das">das Fahrrad</span>
+              <span class="g-der">der Fotoapparat / <span class="g-die">die Kamera</span></span>
+              <span class="g-das">das Buch</span>
+              <span class="g-der">der Computer</span>
+              <span class="g-die">die Gitarre</span>
+              <span class="g-der">der Schmuck (<span class="g-die">Kette</span>, <span class="g-der">Ring</span>, <span class="g-pl">Ohrringe</span>)</span>
+              <span class="g-das">das Handy</span>
+              <span class="g-der">der Blumenstrauß</span>
+              <span class="g-die">die Vase</span>
+              <span class="g-der">der Wecker</span>
+              <span class="g-der">der Werkzeugkasten</span>
+              <span class="g-das">das Wörterbuch</span>
+              <span class="g-der">der Ball</span>
+              <span class="g-der">der Teddybär</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <p>• <strong>das Fahrrad</strong> → Rad fahren</p>
+              <p>• <strong>die Kamera</strong> → fotografieren</p>
+              <p>• <strong>das Buch</strong> → lesen</p>
+              <p>• <strong>das deutsche Wörterbuch</strong> → Deutsch lernen</p>
+              <p>• <strong>der Computer</strong> → spielen / schreiben / Musik hören</p>
+              <p>• <strong>der Schmuck</strong> → den Schmuck tragen</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. DATUM, ZEIT & ORDINALZAHLEN -->
+        <!-- ========================================================= -->
+        <section id="sec-4" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 4</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Jahreszeiten, Datum, Zeitpräpositionen &amp; Ordinalzahlen</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- 4 Seasons -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <span class="g-der">der Frühling</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+              <span class="g-der">der Sommer</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800">
+              <span class="g-der">der Herbst</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+              <span class="g-der">der Winter</span>
+            </div>
+          </div>
+
+          <!-- Prepositions am / im / um -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h3 class="font-extrabold text-blue-700 dark:text-blue-400">am (= an + dem)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Wochentage &amp; Tagesdaten:</p>
+              <p class="font-semibold">am Montag, am Dienstag, am Wochenende</p>
+              <p class="font-semibold">am 1. Mai, am 25. Dezember</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h3 class="font-extrabold text-emerald-700 dark:text-emerald-400">im (= in + dem)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Monate &amp; Jahreszeiten:</p>
+              <p class="font-semibold">im Januar, im Februar, im Dezember</p>
+              <p class="font-semibold">im Frühling, im Sommer, im Winter</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h3 class="font-extrabold text-amber-700 dark:text-amber-400">um + Uhrzeit &amp; Biografie</h3>
+              <p class="font-semibold">um 18:00 Uhr / um Mitternacht</p>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1">
+                Charlie Chaplin ist 1889 <strong>geboren</strong> und 1977 <strong>gestorben</strong>. Er hat von 1889 bis 1977 <strong>gelebt</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ordinalzahlen Rules -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 text-sm">
+            <h3 class="font-bold">Regeln der Ordinalzahlen (<span class="g-pl">die Ordinalzahlen</span>)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+                <p class="font-bold text-rose-800 dark:text-rose-300">Unregelmäßig (1 &amp; 3)</p>
+                <p class="font-mono mt-1">1. → erste (am ersten)</p>
+                <p class="font-mono">3. → dritte (am dritten)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <p class="font-bold">2 bis 19: Zahl + -te</p>
+                <p class="text-xs mt-1 text-slate-700 dark:text-slate-300">zweite, vierte, siebte (7.), achte (8.), zehnte, neunzehnte</p>
+                <p class="font-mono text-xs text-blue-700 dark:text-blue-400 mt-1">Dativ (am): Zahl + -ten (am vierten August)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                <p class="font-bold text-amber-900 dark:text-amber-300">Ab 20: Zahl + -ste</p>
+                <p class="text-xs mt-1 text-slate-700 dark:text-slate-300">zwanzigste, einundzwanzigste, dreißigste</p>
+                <p class="font-mono text-xs text-blue-700 dark:text-blue-400 mt-1">Dativ (am): Zahl + -sten (am vierundzwanzigsten Juli)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. PRÄSENS & IMPERATIV -->
+        <!-- ========================================================= -->
+        <section id="sec-5" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 5</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Präsens (Konjugation) &amp; Imperativ</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Präsens Conjugation Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-center">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                <tr>
+                  <th class="p-3 text-left">Pronomen</th>
+                  <th class="p-3">sein</th>
+                  <th class="p-3">haben</th>
+                  <th class="p-3">lesen (e→ie)</th>
+                  <th class="p-3">sehen (e→ie)</th>
+                  <th class="p-3">treffen (e→i)</th>
+                  <th class="p-3">sprechen (e→i)</th>
+                  <th class="p-3">nehmen (e→i)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+                <tr>
+                  <td class="p-2.5 text-left font-bold">ich</td>
+                  <td class="p-2.5">bin</td>
+                  <td class="p-2.5">habe</td>
+                  <td class="p-2.5">lese</td>
+                  <td class="p-2.5">sehe</td>
+                  <td class="p-2.5">treffe</td>
+                  <td class="p-2.5">spreche</td>
+                  <td class="p-2.5">nehme</td>
+                </tr>
+                <tr class="bg-amber-50/40 dark:bg-amber-950/20">
+                  <td class="p-2.5 text-left font-bold">du</td>
+                  <td class="p-2.5 font-bold">bist</td>
+                  <td class="p-2.5 font-bold">hast</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">liest</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">siehst</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">triffst</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">sprichst</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">nimmst</td>
+                </tr>
+                <tr class="bg-amber-50/40 dark:bg-amber-950/20">
+                  <td class="p-2.5 text-left font-bold">er / sie / es</td>
+                  <td class="p-2.5 font-bold">ist</td>
+                  <td class="p-2.5 font-bold">hat</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">liest</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">sieht</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">trifft</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">spricht</td>
+                  <td class="p-2.5 font-bold text-amber-700 dark:text-amber-300">nimmt</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-bold">wir</td>
+                  <td class="p-2.5">sind</td>
+                  <td class="p-2.5">haben</td>
+                  <td class="p-2.5">lesen</td>
+                  <td class="p-2.5">sehen</td>
+                  <td class="p-2.5">treffen</td>
+                  <td class="p-2.5">sprechen</td>
+                  <td class="p-2.5">nehmen</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-bold">ihr</td>
+                  <td class="p-2.5">seid</td>
+                  <td class="p-2.5">habt</td>
+                  <td class="p-2.5">lest</td>
+                  <td class="p-2.5">seht</td>
+                  <td class="p-2.5">trefft</td>
+                  <td class="p-2.5">sprecht</td>
+                  <td class="p-2.5">nehmt</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-bold">sie / Sie</td>
+                  <td class="p-2.5">sind</td>
+                  <td class="p-2.5">haben</td>
+                  <td class="p-2.5">lesen</td>
+                  <td class="p-2.5">sehen</td>
+                  <td class="p-2.5">treffen</td>
+                  <td class="p-2.5">sprechen</td>
+                  <td class="p-2.5">nehmen</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Separable Verbs -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm space-y-1.5">
+            <p class="font-bold">Trennbare Verben im Präsens (Präfix steht am Satzende):</p>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <strong>fernsehen</strong> (Er sieht immer <strong>fern</strong>.) • <strong>aufräumen</strong> (Meine Mutter räumt die Küche <strong>auf</strong>.) • <strong>aufstehen</strong> (Wann stehst du <strong>auf</strong>?) • <strong>einkaufen</strong> • <strong>anrufen</strong> • <strong>mitbringen</strong>
+            </p>
+          </div>
+
+          <!-- Imperativ Table -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold">Imperativ (Aufforderung / Bitte)</h3>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-900 text-white font-bold">
+                  <tr>
+                    <th class="p-3.5">Person</th>
+                    <th class="p-3.5">Bildung</th>
+                    <th class="p-3.5">Regelmäßige Beispiele</th>
+                    <th class="p-3.5">Unregelmäßige / Besondere</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3.5 font-bold">Sie (formell)</td>
+                    <td class="p-3.5 font-mono text-xs">Infinitiv + Sie!</td>
+                    <td class="p-3.5">Kommen Sie! / Kaufen Sie bitte ein Buch ein!</td>
+                    <td class="p-3.5 font-semibold">Seien Sie! / Haben Sie! / Fahren Sie!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-bold">ihr (informell Pl.)</td>
+                    <td class="p-3.5 font-mono text-xs">Verbstamm + -t (ohne ihr)</td>
+                    <td class="p-3.5">Kommt! / Macht bitte die Hausaufgaben!</td>
+                    <td class="p-3.5 font-semibold">Seid! / Habt! / Fahrt!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-bold">du (informell Sg.)</td>
+                    <td class="p-3.5 font-mono text-xs">Verbstamm ohne -st (ohne du)</td>
+                    <td class="p-3.5">Komm bitte früher! / Bring deine Kamera mit!</td>
+                    <td class="p-3.5 font-bold text-amber-700 dark:text-amber-300">sei! • hab! • fahr! • iss! • vergiss!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. PRÄTERITUM & PERFEKT -->
+        <!-- ========================================================= -->
+        <section id="sec-6" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 6</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Vergangenheit: Präteritum &amp; Perfekt</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Präteritum sein & haben -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-sm text-center">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-3 text-left">Präteritum</th>
+                    <th class="p-3">ich</th>
+                    <th class="p-3">du</th>
+                    <th class="p-3">er/sie/es</th>
+                    <th class="p-3">wir</th>
+                    <th class="p-3">ihr</th>
+                    <th class="p-3">sie/Sie</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-semibold">
+                  <tr>
+                    <td class="p-3 text-left font-extrabold text-blue-700 dark:text-blue-400">sein</td>
+                    <td class="p-3">war</td>
+                    <td class="p-3">warst</td>
+                    <td class="p-3">war</td>
+                    <td class="p-3">waren</td>
+                    <td class="p-3">wart</td>
+                    <td class="p-3">waren</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 text-left font-extrabold text-emerald-700 dark:text-emerald-400">haben</td>
+                    <td class="p-3">hatte</td>
+                    <td class="p-3">hattest</td>
+                    <td class="p-3">hatte</td>
+                    <td class="p-3">hatten</td>
+                    <td class="p-3">hattet</td>
+                    <td class="p-3">hatten</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm space-y-1.5">
+              <p class="font-extrabold text-amber-950 dark:text-amber-300">Wichtige Regel (sein &amp; haben):</p>
+              <p>Bei den Verben <strong>sein</strong> und <strong>haben</strong> benutzt man meistens das <strong>Präteritum</strong> statt Perfekt:</p>
+              <p class="font-mono text-xs text-slate-800 dark:text-slate-200">→ Stefan <strong>war</strong> krank. Er <strong>hatte</strong> hohes Fieber.</p>
+            </div>
+          </div>
+
+          <!-- Perfekt Formula & Hilfsverb -->
+          <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-amber-400">Satzbau im Perfekt</h3>
+              <span class="font-mono text-xs sm:text-sm px-3 py-1 rounded-lg bg-white/10 border border-white/15">
+                Subjekt + haben / sein (Präsens) + ... + Partizip II (am Ende)
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                <p class="font-bold text-emerald-300">Perfekt mit „sein“ (Bewegung / Orts- oder Zustandswechsel / bleiben / sein):</p>
+                <p class="text-slate-200">gehen (gegangen), fahren (gefahren), kommen (gekommen), fliegen (geflogen), schwimmen (geschwommen), bleiben (geblieben), sein (gewesen).</p>
+                <p class="font-mono text-xs text-amber-200 pt-1">→ Er <strong>ist</strong> 4 Tage im Bett <strong>geblieben</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                <p class="font-bold text-blue-300">Perfekt mit „haben“ (alle anderen Verben):</p>
+                <p class="text-slate-200">machen (gemacht), trinken (getrunken), essen (gegessen), nehmen (genommen), lesen (gelesen), schreiben (geschrieben).</p>
+                <p class="font-mono text-xs text-amber-200 pt-1">→ Er <strong>hat</strong> Medikamente <strong>genommen</strong> und Suppe <strong>gegessen</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partizip II Categorized Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                <tr>
+                  <th class="p-3.5">Verbtyp</th>
+                  <th class="p-3.5">Bildungsregel</th>
+                  <th class="p-3.5">Beispiele (Infinitiv → Partizip II)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-bold">1. Regelmäßig</td>
+                  <td class="p-3.5 font-mono text-xs">ge- + Verbstamm + -(e)t</td>
+                  <td class="p-3.5">machen → <strong>gemacht</strong>, wohnen → <strong>gewohnt</strong>, arbeiten → <strong>gearbeitet</strong>, lernen → <strong>gelernt</strong>, hören → <strong>gehört</strong>, tanzen → <strong>getanzt</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">2. Unregelmäßig</td>
+                  <td class="p-3.5 font-mono text-xs">ge- + Stammwechsel + -en</td>
+                  <td class="p-3.5">schlafen → <strong>geschlafen</strong>, trinken → <strong>getrunken</strong>, essen → <strong>gegessen</strong>, nehmen → <strong>genommen</strong>, lesen → <strong>gelesen</strong>, sehen → <strong>gesehen</strong>, schreiben → <strong>geschrieben</strong>, sprechen → <strong>gesprochen</strong>, treffen → <strong>getroffen</strong>, helfen → <strong>geholfen</strong>, liegen → <strong>gelegen</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">3. Mischverben</td>
+                  <td class="p-3.5 font-mono text-xs">ge- + Stammwechsel + -t</td>
+                  <td class="p-3.5">denken → <strong>gedacht</strong>, bringen → <strong>gebracht</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">4. Trennbare Verben</td>
+                  <td class="p-3.5 font-mono text-xs">Präfix + -ge- + Stamm + -t/-en</td>
+                  <td class="p-3.5">aufräumen → <strong>aufgeräumt</strong>, einkaufen → <strong>eingekauft</strong>, fernsehen → <strong>ferngesehen</strong>, anrufen → <strong>angerufen</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">5. Ohne „ge-“</td>
+                  <td class="p-3.5 font-mono text-xs">-ieren oder be-, ver-, er-, ge-</td>
+                  <td class="p-3.5">studieren → <strong>studiert</strong>, diskutieren → <strong>diskutiert</strong>, telefonieren → <strong>telefoniert</strong>, passieren → <strong>passiert</strong>, besuchen → <strong>besucht</strong>, vermissen → <strong>vermisst</strong>, bekommen → <strong>bekommen</strong>, vergessen → <strong>vergessen</strong>, gefallen → <strong>gefallen</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 7. KASUS: NOMINATIV, AKKUSATIV & DATIV -->
+        <!-- ========================================================= -->
+        <section id="sec-7" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 7</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Kasus: Nominativ, Akkusativ &amp; Dativ</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Articles Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-center">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                <tr>
+                  <th class="p-3 text-left">Artikelart &amp; Kasus</th>
+                  <th class="p-3 text-blue-700 dark:text-blue-400">Maskulin</th>
+                  <th class="p-3 text-pink-700 dark:text-pink-400">Feminin</th>
+                  <th class="p-3 text-emerald-700 dark:text-emerald-400">Neutrum</th>
+                  <th class="p-3 text-amber-700 dark:text-amber-400">Plural</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-semibold">
+                <tr>
+                  <td class="p-3 text-left font-bold">Bestimmt — Nominativ</td>
+                  <td class="p-3"><span class="g-der">der</span></td>
+                  <td class="p-3"><span class="g-die">die</span></td>
+                  <td class="p-3"><span class="g-das">das</span></td>
+                  <td class="p-3"><span class="g-pl">die</span></td>
+                </tr>
+                <tr class="bg-blue-50/40 dark:bg-blue-950/20">
+                  <td class="p-3 text-left font-bold">Bestimmt — Akkusativ</td>
+                  <td class="p-3 font-extrabold text-blue-700 dark:text-blue-300">den</td>
+                  <td class="p-3">die</td>
+                  <td class="p-3">das</td>
+                  <td class="p-3">die</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-left font-bold">Unbestimmt — Nominativ</td>
+                  <td class="p-3">ein</td>
+                  <td class="p-3">eine</td>
+                  <td class="p-3">ein</td>
+                  <td class="p-3">Ø (keine)</td>
+                </tr>
+                <tr class="bg-blue-50/40 dark:bg-blue-950/20">
+                  <td class="p-3 text-left font-bold">Unbestimmt — Akkusativ</td>
+                  <td class="p-3 font-extrabold text-blue-700 dark:text-blue-300">einen</td>
+                  <td class="p-3">eine</td>
+                  <td class="p-3">ein</td>
+                  <td class="p-3">Ø (keine)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Verbs + Akkusativ vs. Dativ + Prepositions -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-2">
+              <h3 class="font-extrabold text-blue-900 dark:text-blue-300">Verben &amp; Präposition + Akkusativ</h3>
+              <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                <strong>Verben:</strong> kennen, sehen, hören, suchen, brauchen, haben, mögen, lieben, fragen, einladen, anrufen, treffen, besuchen, vermissen, abholen, betreuen, kaufen, trinken, essen, nehmen, schreiben.
+              </p>
+              <p class="text-xs font-bold text-blue-800 dark:text-blue-300 pt-1">
+                Präposition: <strong>für + Akkusativ</strong> → Hast du etwas <strong>für mich</strong>? Ja, hier ist eine Kette <strong>für dich</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2">
+              <h3 class="font-extrabold text-emerald-900 dark:text-emerald-300">Verben &amp; Präposition + Dativ</h3>
+              <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                <strong>Verben:</strong> helfen, danken, gratulieren, gefallen, passen, gehören, antworten, schenken, schicken, geben, zeigen, erklären.
+              </p>
+              <p class="text-xs font-bold text-emerald-800 dark:text-emerald-300 pt-1">
+                Präposition: <strong>mit + Dativ</strong> → Ich habe die ganze Nacht <strong>mit ihm</strong> getanzt.
+              </p>
+            </div>
+          </div>
+
+          <!-- Two Objects Word Order -->
+          <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-3 text-sm">
+            <h3 class="font-bold text-amber-400">Wortstellung bei zwei Objekten (Akkusativ + Dativ)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-bold text-amber-200">1. Beide Objekte sind Nomen:</p>
+                <p class="font-mono mt-1">Dativ vor Akkusativ</p>
+                <p class="text-slate-300 mt-1">Die Frau gibt <strong>dem Mann (Dat.)</strong> <strong>die Blume (Akk.)</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-bold text-emerald-300">2. Beide Objekte sind Pronomen:</p>
+                <p class="font-mono mt-1">Akkusativ vor Dativ</p>
+                <p class="text-slate-300 mt-1">Die Frau gibt <strong>sie (Akk.)</strong> <strong>ihm (Dat.)</strong>.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-white/10 font-mono text-xs space-y-1 text-slate-200">
+              <p>• Die Mutter zieht dem Kind das T-Shirt an. → Die Mutter zieht <strong>es ihm</strong> an.</p>
+              <p>• Der Apotheker verkauft den Leuten die Medikamente. → Der Apotheker verkauft <strong>sie ihnen</strong>.</p>
+              <p>• Peter zeigt seinem Freund seinen Hund. → Peter zeigt <strong>ihn ihm</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 8. PERSONALPRONOMEN & FRAGEWÖRTER -->
+        <!-- ========================================================= -->
+        <section id="sec-8" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 8</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Personalpronomen &amp; Fragewörter (wer, wen, wem, was)</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <!-- Full Personalpronomen Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-center">
+              <thead class="bg-slate-900 text-white font-bold">
+                <tr>
+                  <th class="p-3">Nominativ (Wer?)</th>
+                  <th class="p-3 text-blue-300">Akkusativ (Wen? / Was?)</th>
+                  <th class="p-3 text-emerald-300">Dativ (Wem?)</th>
+                  <th class="p-3 text-left">Beispielsatz</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-semibold">
+                <tr>
+                  <td class="p-2.5">ich</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">mich</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">mir</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Du fragst <strong>mich</strong>, ich antworte <strong>dir</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">du</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">dich</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">dir</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich mag <strong>dich</strong>, du gefällst <strong>mir</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">er (der)</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">ihn</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">ihm</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich suche <strong>ihn</strong> (den Füller). / Ich schenke <strong>ihm</strong> ein Buch.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">sie (die Sg.)</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">sie</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">ihr</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich besuche <strong>sie</strong>. / Ich schenke <strong>ihr</strong> ein Fahrrad.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">es (das)</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">es</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">ihm</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Die Mutter holt <strong>es</strong> (das Kind) ab. / Ich schenke <strong>ihm</strong> eine CD.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">wir</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">uns</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">uns</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Der Professor betreut <strong>uns</strong>. / Unsere Eltern schenken <strong>uns</strong> Handys.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">ihr</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">euch</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">euch</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich lade <strong>euch</strong> ein. / Ich schenke <strong>euch</strong> eine Blumenvase.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Sie (formell)</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">Sie</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">Ihnen</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich lade <strong>Sie</strong> ein. / Ich schenke <strong>Ihnen</strong> eine Gitarre.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">sie (Plural)</td>
+                  <td class="p-2.5 text-blue-700 dark:text-blue-400">sie</td>
+                  <td class="p-2.5 text-emerald-700 dark:text-emerald-400">ihnen</td>
+                  <td class="p-2.5 text-left text-xs font-normal">Ich höre <strong>sie</strong> (die Kinder) nicht. / Sabine schickt <strong>ihnen</strong> eine Karte.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Fragewörter Comparison -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
+              <span class="font-mono font-extrabold text-base text-slate-900 dark:text-white">wer?</span>
+              <span class="block text-xs font-bold text-slate-500">Nominativ • Person</span>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1"><strong>Wer</strong> schickt die Karte? → Sabine.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-1">
+              <span class="font-mono font-extrabold text-base text-blue-700 dark:text-blue-400">wen?</span>
+              <span class="block text-xs font-bold text-blue-600 dark:text-blue-300">Akkusativ • Person</span>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1"><strong>Wen</strong> lädt sie ein? → Ihren Freund Karim.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1">
+              <span class="font-mono font-extrabold text-base text-emerald-700 dark:text-emerald-400">wem?</span>
+              <span class="block text-xs font-bold text-emerald-600 dark:text-emerald-300">Dativ • Person</span>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1"><strong>Wem</strong> gratulierst du? → Meiner Kollegin.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-1">
+              <span class="font-mono font-extrabold text-base text-amber-700 dark:text-amber-400">was?</span>
+              <span class="block text-xs font-bold text-amber-600 dark:text-amber-300">Nominativ / Akkusativ • Sache</span>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1"><strong>Was</strong> schenkst du ihm? → Ein Buch.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 9. KONNEKTOREN & SATZBAU (DESHALB) -->
+        <!-- ========================================================= -->
+        <section id="sec-9" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-3 py-1 rounded-full">Kapitel 9</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Konnektoren &amp; Satzbau (<span class="font-mono text-amber-600">deshalb</span> vs. Position 0)</h2>
+            </div>
+            <a href="#top" class="text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white">↑ Nach oben</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold">Position 0: und, oder, denn, aber</h3>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">Konnektor + Subjekt + Verb</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                Diese Konjunktionen ändern die Wortstellung nicht. Das Subjekt steht direkt nach dem Konnektor.
+              </p>
+              <p class="font-mono text-xs text-slate-800 dark:text-slate-200">
+                → Wir gehen heute Abend ins Kino <strong>oder</strong> wir besuchen unsere Freunde.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-amber-950 dark:text-amber-300">Konjunktionaladverb: deshalb</h3>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-bold">deshalb + Verb + Subjekt</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <strong>deshalb</strong> (Grund → Folge) steht auf Position 1, deshalb folgt sofort das <strong>Verb auf Position 2</strong> (Inversion).
+              </p>
+              <p class="font-mono text-xs text-slate-800 dark:text-slate-200">
+                → Manfred spielt gern Gitarre, <strong>deshalb möchte er</strong> eine Gitarre haben.
+              </p>
+            </div>
+          </div>
+
+          <!-- Transformation Examples -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs sm:text-sm">
+            <p class="font-bold">Weitere Transformationsbeispiele aus den Arbeitsblättern:</p>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>1. Petra mag gern Blumen. Sie möchte eine Vase bekommen. → Petra mag gern Blumen, <strong>deshalb möchte sie</strong> eine Vase bekommen.</li>
+              <li>2. Klaus reist gern. Er möchte eine Digitalkamera kaufen. → Klaus reist gern, <strong>deshalb möchte er</strong> eine Digitalkamera kaufen.</li>
+              <li>3. Sonja will früh aufstehen. Ihre Mutter schenkt ihr einen Wecker. → Sonja will früh aufstehen, <strong>deshalb schenkt ihr</strong> ihre Mutter einen Wecker.</li>
+              <li>4. Mein Onkel kauft ein neues Auto. Ich kaufe ihm einen Werkzeugkasten. → Mein Onkel kauft ein neues Auto, <strong>deshalb kaufe ich</strong> ihm einen Werkzeugkasten.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INTERAKTIVER SELBSTTEST / QUIZ -->
+        <!-- ========================================================= -->
+        <section id="sec-quiz" class="study-section scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200 dark:border-emerald-800 p-6 sm:p-8 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 dark:border-emerald-900 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-3 py-1 rounded-full">Interaktives Training</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Selbsttest: Kasus, Perfekt, Imperativ &amp; Ordinalzahlen</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quizScoreBadge" class="text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+                Punkte: 0 / 8
+              </span>
+              <button id="resetQuizBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white hover:bg-slate-700 transition">
+                Neu starten
+              </button>
+            </div>
+          </div>
+
+          <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p><strong class="text-white">Deutsch-Kompakt</strong> — Vollständiges Lernportal zur deutschen Grammatik und zum Wortschatz.</p>
+      <div class="flex flex-wrap gap-3 text-xs">
+        <a href="#sec-1" class="hover:text-amber-400 transition">Vorstellung</a>
+        <a href="#sec-4" class="hover:text-amber-400 transition">Ordinalzahlen</a>
+        <a href="#sec-6" class="hover:text-amber-400 transition">Perfekt</a>
+        <a href="#sec-7" class="hover:text-amber-400 transition">Kasus</a>
+        <a href="#sec-quiz" class="hover:text-emerald-400 transition">Selbsttest</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Theme Toggle (Light / Dark)
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const htmlEl = document.documentElement;
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('dk_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextDark);
+        localStorage.setItem('dk_theme', nextDark ? 'dark' : 'light');
+      });
+
+      // 2. Scroll Spy for Navigation Links
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      function updateScrollSpy() {
+        const pos = window.scrollY + 140;
+        let currentId = sections[0]?.id || '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= pos) {
+            currentId = sec.id;
+          }
+        }
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav') === currentId;
+          link.classList.toggle('bg-amber-100', isMatch);
+          link.classList.toggle('text-amber-900', isMatch);
+          link.classList.toggle('dark:bg-amber-500/25', isMatch);
+          link.classList.toggle('dark:text-amber-200', isMatch);
+          link.classList.toggle('font-extrabold', isMatch);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      updateScrollSpy();
+
+      // 3. Live Search & Highlighting
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptySearchBox = document.getElementById('emptySearchBox');
+      const mainContent = document.getElementById('mainContent');
+      const studySections = Array.from(document.querySelectorAll('.study-section'));
+
+      function removeHighlights() {
+        document.querySelectorAll('mark.hl').forEach((mark) => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function applyHighlights(term) {
+        if (!term) return;
+        const lowerTerm = term.toLowerCase();
+        const walker = document.createTreeWalker(mainContent, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent || ['SCRIPT', 'STYLE', 'BUTTON', 'MARK'].includes(parent.tagName)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const textNodes = [];
+        let current;
+        while ((current = walker.nextNode())) {
+          textNodes.push(current);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue;
+          const idx = text.toLowerCase().indexOf(lowerTerm);
+          if (idx === -1) return;
+
+          const frag = document.createDocumentFragment();
+          frag.appendChild(document.createTextNode(text.slice(0, idx)));
+          const mark = document.createElement('mark');
+          mark.className = 'hl';
+          mark.textContent = text.slice(idx, idx + term.length);
+          frag.appendChild(mark);
+          frag.appendChild(document.createTextNode(text.slice(idx + term.length)));
+          node.parentNode.replaceChild(frag, node);
+        });
+      }
+
+      function runSearch() {
+        const query = searchInput.value.trim();
+        removeHighlights();
+
+        if (!query) {
+          clearSearchBtn.classList.add('hidden');
+          emptySearchBox.classList.add('hidden');
+          mainContent.classList.remove('hidden');
+          studySections.forEach((s) => s.classList.remove('hidden'));
+          return;
+        }
+
+        clearSearchBtn.classList.remove('hidden');
+        const q = query.toLowerCase();
+        let found = false;
+
+        studySections.forEach((sec) => {
+          if (sec.textContent.toLowerCase().includes(q)) {
+            sec.classList.remove('hidden');
+            found = true;
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+
+        if (found) {
+          mainContent.classList.remove('hidden');
+          emptySearchBox.classList.add('hidden');
+          applyHighlights(query);
+        } else {
+          mainContent.classList.add('hidden');
+          emptySearchBox.classList.remove('hidden');
+        }
+      }
+
+      function resetSearch() {
+        searchInput.value = '';
+        runSearch();
+        searchInput.focus();
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      clearSearchBtn.addEventListener('click', resetSearch);
+      emptyResetBtn.addEventListener('click', resetSearch);
+
+      // 4. Interactive Quiz Engine
+      const quizQuestions = [
+        {
+          topic: 'Kasus & Artikel',
+          question: 'Ich suche heute _____ Füller (der Füller).',
+          options: ['der', 'den', 'dem'],
+          correct: 1,
+          explanation: '„suchen“ verlangt den Akkusativ. Maskulin (der) wird im Akkusativ zu „den“.'
+        },
+        {
+          topic: 'Personalpronomen',
+          question: 'Hallo Ahmed, wie geht es _____? (du)',
+          options: ['dich', 'dir', 'du'],
+          correct: 1,
+          explanation: 'Die Wendung „Wie geht es ...?“ steht immer mit dem Dativ → „dir“.'
+        },
+        {
+          topic: 'Zwei Objekte (Pronomen)',
+          question: 'Die Frau gibt dem Mann die Blume. → Die Frau gibt _____ _____.',
+          options: ['ihm sie', 'sie ihm', 'ihn ihr'],
+          correct: 1,
+          explanation: 'Wenn beide Objekte Pronomen sind, steht der Akkusativ (sie) vor dem Dativ (ihm).'
+        },
+        {
+          topic: 'Perfekt (Hilfsverb)',
+          question: 'Stefan _____ vier Tage im Bett geblieben.',
+          options: ['hat', 'ist', 'war'],
+          correct: 1,
+          explanation: 'Das Verb „bleiben“ bildet das Perfekt mit dem Hilfsverb „sein“ (ist ... geblieben).'
+        },
+        {
+          topic: 'Perfekt (Partizip II)',
+          question: 'Er hat warme Hühnersuppe _____. (essen)',
+          options: ['geesst', 'gegessen', 'geessen'],
+          correct: 1,
+          explanation: '„essen“ ist unregelmäßig und bildet das Partizip II als „gegessen“.'
+        },
+        {
+          topic: 'Imperativ (du)',
+          question: '_____ bitte keine Schokolade mehr! (essen, du)',
+          options: ['Esst', 'Iss', 'Esse'],
+          correct: 1,
+          explanation: 'Verben mit Vokalwechsel e → i bilden den Imperativ Singular (du) mit „i“ und ohne -st: „Iss!“'
+        },
+        {
+          topic: 'Ordinalzahlen (Dativ)',
+          question: 'Ich bin am _____ August geboren. (4.)',
+          options: ['vierte', 'vierten', 'viertesten'],
+          correct: 1,
+          explanation: 'Nach „am“ (Dativ) erhalten Ordinalzahlen von 1 bis 19 die Endung „-ten“ → „am vierten“.'
+        },
+        {
+          topic: 'Konnektoren (deshalb)',
+          question: 'Manfred spielt gern Gitarre, deshalb _____ er eine Gitarre haben.',
+          options: ['er möchte', 'möchte er', 'möchten er'],
+          correct: 1,
+          explanation: '„deshalb“ steht auf Position 1, daher folgt das konjugierte Verb direkt auf Position 2 (Inversion).'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+      let score = 0;
+      let answeredCount = 0;
+
+      function renderQuiz() {
+        score = 0;
+        answeredCount = 0;
+        quizScoreBadge.textContent = `Punkte: 0 / ${quizQuestions.length}`;
+        quizContainer.innerHTML = '';
+
+        quizQuestions.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 flex flex-col justify-between gap-3';
+          card.dataset.explain = `شرح القاعدة: ${item.explanation}`;
+
+          const header = document.createElement('div');
+          header.innerHTML = `
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Frage ${idx + 1} • ${item.topic}</span>
+            <p class="font-bold text-sm text-slate-900 dark:text-white mt-1">${item.question}</p>
+          `;
+
+          const optionsWrap = document.createElement('div');
+          optionsWrap.className = 'flex flex-wrap gap-2';
+
+          const feedback = document.createElement('p');
+          feedback.className = 'hidden text-xs rounded-xl p-2.5 border leading-relaxed';
+
+          item.options.forEach((opt, optIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = opt;
+            btn.className = 'px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500 text-xs sm:text-sm font-semibold transition';
+
+            btn.addEventListener('click', () => {
+              if (card.dataset.answered === 'true') return;
+              card.dataset.answered = 'true';
+              answeredCount += 1;
+
+              const allBtns = optionsWrap.querySelectorAll('button');
+              allBtns.forEach((b, bIdx) => {
+                b.disabled = true;
+                if (bIdx === item.correct) {
+                  b.classList.remove('bg-white', 'dark:bg-slate-900', 'border-slate-300');
+                  b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                } else if (bIdx === optIdx) {
+                  b.classList.remove('bg-white', 'dark:bg-slate-900', 'border-slate-300');
+                  b.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                }
+              });
+
+              feedback.classList.remove('hidden');
+              if (optIdx === item.correct) {
+                score += 1;
+                feedback.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200');
+                feedback.textContent = `Richtig! ${item.explanation}`;
+              } else {
+                feedback.classList.add('bg-rose-50', 'dark:bg-rose-950/40', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200');
+                feedback.textContent = `Nicht ganz. ${item.explanation}`;
+              }
+
+              quizScoreBadge.textContent = `Punkte: ${score} / ${quizQuestions.length}`;
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          card.appendChild(header);
+          card.appendChild(optionsWrap);
+          card.appendChild(feedback);
+          quizContainer.appendChild(card);
+        });
+
+        setupAudioBars();
+      }
+
+      resetQuizBtn.addEventListener('click', renderQuiz);
+      renderQuiz();
+
+      // 5. Audio Playback & Arabic Explanations Engine
+      let cachedVoices = [];
+      function loadVoices() {
+        if ('speechSynthesis' in window) {
+          cachedVoices = window.speechSynthesis.getVoices();
+        }
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+      }
+
+      const sectionExplanations = {
+        'sec-1': 'شرح تونسي/فصحى مبسط: لتقديم نفسك (Ich heiße..., Ich wohne in...) ولطرح أسئلة الاستفهام W-Fragen (ديما الفعل في البلاصة الثانية Position 2، ما عدا في أسئلة مثل Welche و Wie viele أين يتبعها الاسم مباشرة).',
+        'sec-2': 'شرح تونسي/فصحى مبسط: عبارات التهنئة في المناسبات السعيدة والأعياد وأعياد الميلاد (مثل Herzlichen Glückwunsch! و Alles Gute zum Geburtstag!).',
+        'sec-3': 'شرح تونسي/فصحى مبسط: التسوق في السوبرماركت، المواد الغذائية، التسميات والأوزان والكميات (مثل eine Flasche Wasser أو ein Kilo Äpfel).',
+        'sec-4': 'شرح تونسي/فصحى مبسط: الملابس، الألوان، المقاسات، والرأي، وكيفاش تسأل على السعر (Was kostet das? / Wie teuer ist das?).',
+        'sec-5': 'شرح تونسي/فصحى مبسط: غرف المنزل، الأثاث، وحالة الموقع Wo + Dativ (للتواجد في مكان) مقابل حالة الاتجاه Wohin + Akkusativ (للذهاب إلى مكان).',
+        'sec-6': 'شرح تونسي/فصحى مبسط: روتين اليوم والعمل والأفعال المساعدة Modalverben (مثل können, wollen, müssen... الفعل المساعد يتصرف في البلاصة 2 والفعل الأساسي يمشي للآخر في المصدر).',
+        'sec-7': 'شرح تونسي/فصحى مبسط: حالات الإعراب الثلاث: Nominativ (فاعل), Akkusativ (مفعول به مذكر يتغير فيه der إلى den), و Dativ (مفعول به ثانٍ أو بعد حروف جر معينة يتغير فيه der/das إلى dem).',
+        'sec-8': 'شرح تونسي/فصحى مبسط: الضمائر الشخصية (ich, du, er, sie, es...) وتصريفاتها في حالات الإعراب المختلفة، وكيفية صياغة الأسئلة بالألمانية.',
+        'sec-9': 'شرح تونسي/فصحى مبسط: أدوات الربط (مثل und, aber, oder, denn التي تأخذ Position 0 ولا تغير ترتيب الفعل، مقابل deshalb التي تأخذ Position 1 وتجبر الفعل بعدها مباشرة).',
+        'sec-quiz': 'شرح تونسي/فصحى مبسط: اختبار ذاتي تفاعلي لتقييم مستواك وتطبيق القواعد والنحوية التي راجعتها في الأقسام السابقة.'
+      };
+
+      function stopAllSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        document.querySelectorAll('.dk-btn-speech').forEach(b => {
+          b.classList.remove('active');
+          b.textContent = '🔊 اسمع الصوت';
+        });
+      }
+
+      function setupAudioBars() {
+        const containers = document.querySelectorAll('.study-section, #quizContainer > div');
+        containers.forEach((container) => {
+          let bar = container.querySelector('.dk-audio-bar');
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'dk-audio-bar';
+
+            const speechBtn = document.createElement('button');
+            speechBtn.type = 'button';
+            speechBtn.className = 'dk-audio-btn dk-btn-speech';
+            speechBtn.innerHTML = '🔊 اسمع الصوت';
+            speechBtn.title = 'استماع للنص الألماني';
+
+            const explainBtn = document.createElement('button');
+            explainBtn.type = 'button';
+            explainBtn.className = 'dk-audio-btn dk-btn-explain';
+            explainBtn.innerHTML = '📖 تفسير';
+            explainBtn.title = 'شرح بالعربية والتونسية';
+
+            const stopBtn = document.createElement('button');
+            stopBtn.type = 'button';
+            stopBtn.className = 'dk-audio-btn dk-btn-stop';
+            stopBtn.innerHTML = '⏹ إيقاف';
+            stopBtn.title = 'إيقاف الصوت';
+
+            const explainBox = document.createElement('div');
+            explainBox.className = 'dk-explain-box';
+
+            let explainText = '';
+            if (container.id && sectionExplanations[container.id]) {
+              explainText = sectionExplanations[container.id];
+            } else if (container.dataset.explain) {
+              explainText = container.dataset.explain;
+            } else {
+              explainText = 'شرح تونسي/فصحى مبسط: هذا الجزء يحتوي على معلومات وقواعد أساسية باللغة الألمانية لفهمها وتطبيقها بكل سهولة.';
+            }
+            explainBox.textContent = explainText;
+
+            bar.appendChild(speechBtn);
+            bar.appendChild(explainBtn);
+            bar.appendChild(stopBtn);
+            bar.appendChild(explainBox);
+
+            const header = container.querySelector('h2') || container.querySelector('div') || container.firstElementChild;
+            if (header && header.nextSibling) {
+              container.insertBefore(bar, header.nextSibling);
+            } else {
+              container.appendChild(bar);
+            }
+          }
+
+          const speechBtn = bar.querySelector('.dk-btn-speech');
+          const explainBtn = bar.querySelector('.dk-btn-explain');
+          const stopBtn = bar.querySelector('.dk-btn-stop');
+          const explainBox = bar.querySelector('.dk-explain-box');
+
+          if (speechBtn && !speechBtn.dataset.wired) {
+            speechBtn.dataset.wired = 'true';
+            speechBtn.addEventListener('click', () => {
+              if (!('speechSynthesis' in window)) {
+                alert('Speech synthesis is not supported in this browser.');
+                return;
+              }
+
+              if (speechBtn.classList.contains('active')) {
+                stopAllSpeech();
+                return;
+              }
+
+              stopAllSpeech();
+
+              const clone = container.cloneNode(true);
+              clone.querySelectorAll('.dk-audio-bar, .dk-explain-box, script, style').forEach(el => el.remove());
+              const textToSpeak = clone.textContent.replace(/\s+/g, ' ').trim();
+
+              if (!textToSpeak) return;
+
+              const utterance = new SpeechSynthesisUtterance(textToSpeak);
+              utterance.lang = 'de-DE';
+              utterance.rate = 0.94;
+
+              const deVoices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+              const voice = deVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+              if (voice) {
+                utterance.voice = voice;
+              }
+
+              speechBtn.classList.add('active');
+              speechBtn.textContent = '🔊 جاري القراءة...';
+
+              utterance.onend = () => {
+                speechBtn.classList.remove('active');
+                speechBtn.textContent = '🔊 اسمع الصوت';
+              };
+              utterance.onerror = () => {
+                speechBtn.classList.remove('active');
+                speechBtn.textContent = '🔊 اسمع الصوت';
+              };
+
+              window.speechSynthesis.speak(utterance);
+            });
+          }
+
+          if (explainBtn && !explainBtn.dataset.wired) {
+            explainBtn.dataset.wired = 'true';
+            explainBtn.addEventListener('click', () => {
+              const isShown = explainBox.classList.toggle('show');
+              explainBtn.classList.toggle('active', isShown);
+            });
+          }
+
+          if (stopBtn && !stopBtn.dataset.wired) {
+            stopBtn.dataset.wired = 'true';
+            stopBtn.addEventListener('click', () => {
+              stopAllSpeech();
+            });
+          }
+        });
+      }
+
+      setupAudioBars();
+  </script>
+</body>
+</html>
